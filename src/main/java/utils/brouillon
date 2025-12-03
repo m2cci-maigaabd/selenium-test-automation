@@ -1,0 +1,25 @@
+
+  @BeforeAll
+    public static void setup() {
+        // Installer GeckoDriver automatiquement
+        WebDriverManager.firefoxdriver().setup();
+
+        // Options Firefox
+        FirefoxOptions options = new FirefoxOptions();
+    /*
+    options.addArguments("--headless"); // mode headless
+    options.addArguments("--no-sandbox");
+    options.addArguments("--disable-dev-shm-usage");
+    */
+
+        // Initialisation du driver Firefox
+        driver = new FirefoxDriver(options);
+        driver.get("https://saucedemo.com/");
+
+        driver.manage().window().maximize();
+
+        // Initialisation des pages
+        loginPage = new LoginPage(driver);
+        productPage = new ProductPage(driver);
+        logoutPage = new LogOutPage(driver);
+    }
